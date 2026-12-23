@@ -4,12 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>James Greer | Digital and Corporate Communications Specialist</title>
-  <meta name="description" content="Portfolio of James Greer: Digital and Corporate Communications Specialist. Media relations, digital campaigns, stakeholder engagement, and executive video production." />
+  <meta name="description" content="Portfolio of James Greer: Digital and Corporate Communications Specialist. Media relations, digital campaigns, interactive data mapping, stakeholder engagement, and executive video production." />
+  <meta property="og:title" content="James Greer | Digital and Corporate Communications Specialist" />
+  <meta property="og:description" content="Portfolio covering media relations, digital campaigns, interactive mapping, stakeholder newsletters, publications, and executive video production." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f62fe'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='%23ffffff'%3EJG%3C/text%3E%3C/svg%3E" />
 
   <!-- Google Font: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
 
   <style>
     /* ==========================================================================
@@ -22,32 +26,39 @@
       --bg-surface-hover: #1c2942;
       --border-subtle: rgba(255, 255, 255, 0.08);
       --border-strong: rgba(255, 255, 255, 0.16);
-      
+
       --brand-primary: #0f62fe;
       --brand-primary-hover: #0052cc;
       --brand-light: #60a5fa;
       --brand-glow: rgba(15, 98, 254, 0.25);
 
-      --emerald: #10b981;
+      --teal: #2dd4bf;
+      --teal-badge: #0f766e;
+      --teal-badge-hover: #115e59;
+      --teal-bg: rgba(20, 184, 166, 0.12);
+      --teal-border: rgba(45, 212, 191, 0.35);
+
+      --emerald: #34d399;
+      --emerald-badge: #047857;
       --emerald-bg: rgba(16, 185, 129, 0.12);
       --emerald-border: rgba(16, 185, 129, 0.3);
 
-      --purple: #a855f7;
+      --purple: #c084fc;
       --purple-bg: rgba(168, 85, 247, 0.12);
-      --purple-border: rgba(168, 85, 247, 0.3);
+      --purple-border: rgba(192, 132, 252, 0.32);
 
-      --amber: #f59e0b;
+      --amber: #fbbf24;
       --amber-bg: rgba(245, 158, 11, 0.12);
-      --amber-border: rgba(245, 158, 11, 0.3);
+      --amber-border: rgba(245, 158, 11, 0.32);
 
-      --rose: #f43f5e;
+      --rose: #fb7185;
       --rose-bg: rgba(244, 63, 94, 0.12);
-      --rose-border: rgba(244, 63, 94, 0.3);
+      --rose-border: rgba(244, 63, 94, 0.32);
 
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      
+      --text-dim: #8896ab;
+
       --radius-sm: 8px;
       --radius-md: 14px;
       --radius-lg: 20px;
@@ -79,6 +90,13 @@
     a {
       color: inherit;
       text-decoration: none;
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--brand-light);
+      outline-offset: 2px;
+      border-radius: var(--radius-sm);
     }
 
     /* ==========================================================================
@@ -212,16 +230,6 @@
       white-space: nowrap;
     }
 
-    .btn-primary {
-      background-color: var(--brand-primary);
-      color: #ffffff;
-      box-shadow: 0 4px 18px var(--brand-glow);
-    }
-    .btn-primary:hover {
-      background-color: var(--brand-primary-hover);
-      transform: translateY(-2px);
-    }
-
     .btn-linkedin {
       background-color: #004182;
       color: #ffffff;
@@ -244,28 +252,38 @@
     }
 
     /* ==========================================================================
-       PURE CSS INTERACTIVE FILTER BAR
+       PURE CSS INTERACTIVE FILTER BAR (Visually hidden for keyboard access)
        ========================================================================== */
     .filter-engine {
-      display: none; /* Hide real radio inputs */
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
     }
 
     .sticky-nav {
       position: sticky;
       top: 0;
       z-index: 50;
-      background-color: rgba(10, 14, 23, 0.88);
+      background-color: rgba(10, 14, 23, 0.9);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 0.85rem 0;
+      padding: 0.65rem 0;
     }
 
     .filter-tabs-wrapper {
       display: flex;
       gap: 0.5rem;
       overflow-x: auto;
-      padding-bottom: 0.25rem;
+      padding: 0.25rem 0.2rem 0.45rem;
+      scroll-padding-inline: 1rem;
       scrollbar-width: thin;
     }
 
@@ -303,6 +321,7 @@
     /* Radio Checked State Transitions for Filter Tabs */
     #tab-all:checked ~ .sticky-nav label[for="tab-all"],
     #tab-featured:checked ~ .sticky-nav label[for="tab-featured"],
+    #tab-mapping:checked ~ .sticky-nav label[for="tab-mapping"],
     #tab-newsletters:checked ~ .sticky-nav label[for="tab-newsletters"],
     #tab-video:checked ~ .sticky-nav label[for="tab-video"],
     #tab-pr:checked ~ .sticky-nav label[for="tab-pr"],
@@ -316,12 +335,28 @@
       box-shadow: 0 4px 15px var(--brand-glow);
     }
 
+    /* Keyboard focus ring when tabbing onto visually-hidden radio inputs */
+    #tab-all:focus-visible ~ .sticky-nav label[for="tab-all"],
+    #tab-featured:focus-visible ~ .sticky-nav label[for="tab-featured"],
+    #tab-mapping:focus-visible ~ .sticky-nav label[for="tab-mapping"],
+    #tab-newsletters:focus-visible ~ .sticky-nav label[for="tab-newsletters"],
+    #tab-video:focus-visible ~ .sticky-nav label[for="tab-video"],
+    #tab-pr:focus-visible ~ .sticky-nav label[for="tab-pr"],
+    #tab-intelligens:focus-visible ~ .sticky-nav label[for="tab-intelligens"],
+    #tab-web:focus-visible ~ .sticky-nav label[for="tab-web"],
+    #tab-journalism:focus-visible ~ .sticky-nav label[for="tab-journalism"],
+    #tab-indesign:focus-visible ~ .sticky-nav label[for="tab-indesign"] {
+      outline: 2px solid var(--brand-light);
+      outline-offset: 2px;
+    }
+
     /* ==========================================================================
        PORTFOLIO GRID & CARDS
        ========================================================================== */
     .main-content {
       padding: 2.5rem 0 4rem;
       flex: 1;
+      scroll-margin-top: 5rem;
     }
 
     .section-headline {
@@ -393,6 +428,14 @@
       border-color: var(--brand-light);
     }
 
+    .card-featured-teal {
+      border: 1.5px solid var(--teal-border);
+      background: linear-gradient(180deg, #0d1d22 0%, #0d151c 100%);
+    }
+    .card-featured-teal:hover {
+      border-color: var(--teal);
+    }
+
     .card-featured-emerald {
       border: 1.5px solid var(--emerald-border);
       background: linear-gradient(180deg, #0d1e18 0%, #0d151c 100%);
@@ -430,13 +473,19 @@
       color: #ffffff;
     }
     .bg-badge-blue { background-color: var(--brand-primary); }
-    .bg-badge-emerald { background-color: var(--emerald); }
+    .bg-badge-teal { background-color: var(--teal-badge); }
+    .bg-badge-emerald { background-color: var(--emerald-badge); }
 
     .tag-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem;
       margin-bottom: 0.85rem;
+    }
+
+    .has-corner-badge .tag-row {
+      padding-right: 7.75rem;
     }
 
     .tag {
@@ -449,6 +498,7 @@
       border: 1px solid var(--border-subtle);
     }
     .tag-blue { background-color: var(--brand-glow); color: var(--brand-light); border-color: rgba(96, 165, 250, 0.3); }
+    .tag-teal { background-color: var(--teal-bg); color: var(--teal); border-color: var(--teal-border); }
     .tag-emerald { background-color: var(--emerald-bg); color: var(--emerald); border-color: var(--emerald-border); }
     .tag-purple { background-color: var(--purple-bg); color: var(--purple); border-color: var(--purple-border); }
     .tag-amber { background-color: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
@@ -486,6 +536,9 @@
     .meta-item strong {
       color: #e2e8f0;
     }
+    .meta-item .meta-strong-teal { color: var(--teal); }
+    .meta-item .meta-strong-emerald { color: var(--emerald); }
+    .meta-item .meta-strong-purple { color: var(--purple); }
     .meta-item span {
       color: var(--text-muted);
     }
@@ -512,6 +565,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
       font-size: 0.8rem;
     }
 
@@ -545,6 +600,13 @@
       background-color: var(--brand-primary-hover);
     }
 
+    .action-btn-teal {
+      background-color: var(--teal-badge);
+    }
+    .action-btn-teal:hover {
+      background-color: var(--teal-badge-hover);
+    }
+
     .meta-pill-text {
       font-size: 0.725rem;
       color: var(--text-dim);
@@ -553,9 +615,24 @@
       letter-spacing: 0.05em;
     }
 
+    .footer-stat {
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .footer-stat-emerald { color: var(--emerald); }
+    .footer-stat-purple { color: var(--purple); }
+    .footer-stat-rose { color: var(--rose); }
+
     /* ==========================================================================
-       PURE CSS ACCORDIONS (<details> / <summary>)
+       PURE CSS ACCORDIONS (<details> / <summary>) & SUB-LINKS
        ========================================================================== */
+    .sub-links-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
     details.custom-accordion {
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
@@ -574,6 +651,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.5rem;
       user-select: none;
       background-color: rgba(255, 255, 255, 0.02);
       transition: background-color 0.2s ease;
@@ -590,6 +668,7 @@
     .accordion-chevron {
       width: 14px;
       height: 14px;
+      flex-shrink: 0;
       transition: transform 0.25s ease;
     }
 
@@ -624,17 +703,34 @@
       background-color: var(--bg-surface-hover);
     }
 
+    .sub-item-text {
+      min-width: 0;
+      flex: 1;
+    }
+
     .sub-title {
       font-weight: 600;
       color: #f1f5f9;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      min-width: 0;
     }
+
     .sub-meta {
       font-size: 0.675rem;
       color: var(--text-dim);
+      flex-shrink: 0;
     }
+
+    .sub-action {
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sub-action-blue { color: var(--brand-light); }
+    .sub-action-emerald { color: var(--emerald); font-weight: 600; }
+    .sub-action-purple { color: var(--purple); }
 
     .pill-pdf-grid {
       display: grid;
@@ -671,17 +767,19 @@
     /* ==========================================================================
        PURE CSS FILTERING RULES
        ========================================================================== */
-    /* When a tab is checked, hide non-matching items */
     #tab-all:checked ~ main .card-item { display: flex; }
-    
-    #tab-featured:checked ~ main .card-item:not(.type-featured) { display: none !important; }
-    #tab-newsletters:checked ~ main .card-item:not(.type-newsletters) { display: none !important; }
-    #tab-video:checked ~ main .card-item:not(.type-video) { display: none !important; }
-    #tab-pr:checked ~ main .card-item:not(.type-pr) { display: none !important; }
-    #tab-intelligens:checked ~ main .card-item:not(.type-intelligens) { display: none !important; }
-    #tab-web:checked ~ main .card-item:not(.type-web) { display: none !important; }
-    #tab-journalism:checked ~ main .card-item:not(.type-journalism) { display: none !important; }
-    #tab-indesign:checked ~ main .card-item:not(.type-indesign) { display: none !important; }
+
+    #tab-featured:checked ~ main .card-item:not(.type-featured),
+    #tab-mapping:checked ~ main .card-item:not(.type-mapping),
+    #tab-newsletters:checked ~ main .card-item:not(.type-newsletters),
+    #tab-video:checked ~ main .card-item:not(.type-video),
+    #tab-pr:checked ~ main .card-item:not(.type-pr),
+    #tab-intelligens:checked ~ main .card-item:not(.type-intelligens),
+    #tab-web:checked ~ main .card-item:not(.type-web),
+    #tab-journalism:checked ~ main .card-item:not(.type-journalism),
+    #tab-indesign:checked ~ main .card-item:not(.type-indesign) {
+      display: none;
+    }
 
     /* ==========================================================================
        FOOTER
@@ -732,6 +830,16 @@
     .skip-link:focus {
       top: 1rem;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -739,10 +847,11 @@
   <a href="#portfolio-cards" class="skip-link">Skip to portfolio</a>
 
   <!-- ========================================================================
-       RADIO ENGINE FOR PURE CSS TABS (Hidden inputs)
+       RADIO ENGINE FOR PURE CSS TABS (Visually hidden for keyboard access)
        ======================================================================== -->
   <input type="radio" name="filter-nav" id="tab-all" class="filter-engine" checked>
   <input type="radio" name="filter-nav" id="tab-featured" class="filter-engine">
+  <input type="radio" name="filter-nav" id="tab-mapping" class="filter-engine">
   <input type="radio" name="filter-nav" id="tab-newsletters" class="filter-engine">
   <input type="radio" name="filter-nav" id="tab-video" class="filter-engine">
   <input type="radio" name="filter-nav" id="tab-pr" class="filter-engine">
@@ -751,9 +860,6 @@
   <input type="radio" name="filter-nav" id="tab-journalism" class="filter-engine">
   <input type="radio" name="filter-nav" id="tab-indesign" class="filter-engine">
 
-  <!-- ========================================================================
-       HERO HEADER
-       ======================================================================== -->
   <header class="hero-header">
     <div class="glow-1"></div>
     <div class="glow-2"></div>
@@ -761,7 +867,7 @@
     <div class="container">
       <div class="hero-content">
         <!-- Monogram Badge -->
-        <div class="avatar-badge">JG</div>
+        <div class="avatar-badge" aria-hidden="true">JG</div>
 
         <div class="hero-bio">
           <h1>James Greer</h1>
@@ -772,17 +878,17 @@
 
           <div class="hero-actions">
             <a href="https://www.linkedin.com/in/james-greer-98-/" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">
-              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.74a1.62 1.62 0 1 0 0 3.24 1.62 1.62 0 0 0 0-3.24z"/></svg>
+              <svg aria-hidden="true" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.74a1.62 1.62 0 1 0 0 3.24 1.62 1.62 0 0 0 0-3.24z"/></svg>
               Connect on LinkedIn
             </a>
 
             <a href="https://muckrack.com/james-greer-5/portfolio" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+              <svg aria-hidden="true" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
               Muck Rack Index
             </a>
 
             <a href="https://jamesjagreer.wordpress.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-              <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+              <svg aria-hidden="true" width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
               Blog &amp; Publications
             </a>
           </div>
@@ -794,18 +900,19 @@
   <!-- ========================================================================
        STICKY FILTER TABS (Labels activating radio inputs via pure CSS)
        ======================================================================== -->
-  <nav class="sticky-nav">
+    <nav class="sticky-nav" aria-label="Portfolio categories">
     <div class="container">
       <div class="filter-tabs-wrapper">
-        <label for="tab-all" class="tab-pill">All Work (38)</label>
-        <label for="tab-featured" class="tab-pill">★ Featured Case Studies</label>
-        <label for="tab-newsletters" class="tab-pill">Stakeholder Newsletters</label>
-        <label for="tab-video" class="tab-pill">Video Production</label>
-        <label for="tab-pr" class="tab-pill">PR &amp; Media Campaigns</label>
-        <label for="tab-intelligens" class="tab-pill">Intelligens Consulting</label>
-        <label for="tab-web" class="tab-pill">Web &amp; Case Studies</label>
-        <label for="tab-journalism" class="tab-pill">Journalism &amp; Policy</label>
-        <label for="tab-indesign" class="tab-pill">InDesign &amp; Publications</label>
+        <label for="tab-all" class="tab-pill">All Work (42)</label>
+        <label for="tab-featured" class="tab-pill">★ Featured Case Studies (7)</label>
+        <label for="tab-mapping" class="tab-pill">Data &amp; Mapping (2)</label>
+        <label for="tab-newsletters" class="tab-pill">Stakeholder Newsletters (1)</label>
+        <label for="tab-video" class="tab-pill">Video Production (2)</label>
+        <label for="tab-pr" class="tab-pill">PR &amp; Media Campaigns (13)</label>
+        <label for="tab-intelligens" class="tab-pill">Intelligens Consulting (6)</label>
+        <label for="tab-web" class="tab-pill">Web &amp; Case Studies (9)</label>
+        <label for="tab-journalism" class="tab-pill">Journalism &amp; Policy (6)</label>
+        <label for="tab-indesign" class="tab-pill">InDesign &amp; Publications (4)</label>
       </div>
     </div>
   </nav>
@@ -824,7 +931,7 @@
       <div class="cards-grid">
 
         <!-- 1. UK Connectivity Report (Featured + Intelligens) -->
-        <article class="card card-item card-featured-blue type-featured type-intelligens">
+        <article class="card card-item card-featured-blue has-corner-badge type-featured type-intelligens type-mapping">
           <span class="corner-badge bg-badge-blue">High Impact</span>
           <div>
             <div class="tag-row">
@@ -840,14 +947,14 @@
               <div class="meta-item"><strong>Tools:</strong> <span>Wix, Datawrapper, Zoho Campaigns</span></div>
             </div>
 
-            <div style="display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem;">
+            <div class="sub-links-stack">
               <a href="https://www.intelligensconsulting.com/post/state-of-the-uk-connectivity-report-2026-uk-connectivity-is-improving-but-critical-gaps-remain" target="_blank" rel="noopener noreferrer" class="sub-item-link">
                 <span class="sub-title">State of UK Connectivity Report 2026</span>
-                <span style="color: var(--brand-light); font-weight: 700;">&rarr;</span>
+                <span class="sub-action sub-action-blue">&rarr;</span>
               </a>
               <a href="https://www.intelligensconsulting.com/post/state-of-the-uk-fibre-market-2025-growth-slowdown-and-a-sector-at-a-crossroads" target="_blank" rel="noopener noreferrer" class="sub-item-link">
                 <span class="sub-title">State of UK Fibre Market 2025</span>
-                <span style="color: var(--brand-light); font-weight: 700;">&rarr;</span>
+                <span class="sub-action sub-action-blue">&rarr;</span>
               </a>
             </div>
           </div>
@@ -860,8 +967,34 @@
           </div>
         </article>
 
-        <!-- 2. Funeral Support Payment Media Campaign (Featured + PR) -->
-        <article class="card card-item card-featured-emerald type-featured type-pr">
+        <!-- 2. Scottish Child Payment by Local Authority (Featured + Data & Mapping) -->
+        <article class="card card-item card-featured-teal has-corner-badge type-featured type-mapping">
+          <span class="corner-badge bg-badge-teal">Interactive Map</span>
+          <div>
+            <div class="tag-row">
+              <span class="tag tag-teal">Featured Mapping Project</span>
+            </div>
+            <h3 class="card-title">Scottish Child Payment by Local Authority</h3>
+            <p class="card-desc">
+              Interactive web map presenting Scottish Child Payment data by local authority, published on GitHub Pages to demonstrate accessible local-authority mapping and data communication.
+            </p>
+
+            <div class="meta-box">
+              <div class="meta-item"><strong class="meta-strong-teal">Format:</strong> <span>Interactive local-authority web map</span></div>
+              <div class="meta-item"><strong class="meta-strong-teal">Hosting:</strong> <span>GitHub Pages (publicly deployed)</span></div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <a href="https://jgreer1998.github.io/SCP-Mapping/" target="_blank" rel="noopener noreferrer" class="action-btn-cta action-btn-teal">
+              Launch Interactive Map &rarr;
+            </a>
+            <span class="meta-pill-text">Data Mapping</span>
+          </div>
+        </article>
+
+        <!-- 3. Funeral Support Payment Media Campaign (Featured + PR) -->
+        <article class="card card-item card-featured-emerald has-corner-badge type-featured type-pr">
           <span class="corner-badge bg-badge-emerald">30+ Outlets</span>
           <div>
             <div class="tag-row">
@@ -873,34 +1006,34 @@
             </p>
 
             <div class="meta-box">
-              <div class="meta-item"><strong style="color: var(--emerald);">Role:</strong> <span>News development, press releases, ministerial approvals &amp; distribution</span></div>
+              <div class="meta-item"><strong class="meta-strong-emerald">Role:</strong> <span>News development, press releases, ministerial approvals &amp; distribution</span></div>
             </div>
 
             <details class="custom-accordion" open>
               <summary>
                 <span>Selected Press Clippings (5)</span>
-                <svg class="accordion-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                <svg aria-hidden="true" class="accordion-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
               </summary>
               <div class="accordion-body">
                 <a href="https://www.glasgowtimes.co.uk/news/scottish-news/23321579.get-funeral-support-payments-glasgow/" target="_blank" rel="noopener noreferrer" class="sub-item-link">
                   <span class="sub-title">Glasgow Times: Glasgow Support Payments</span>
-                  <span style="color: var(--emerald); font-weight: 600;">Read &rarr;</span>
+                  <span class="sub-action sub-action-emerald">Read &rarr;</span>
                 </a>
                 <a href="https://paisley.org.uk/news/over-1m-in-funeral-support-payments-paid-since-launch-in-renfrewshire" target="_blank" rel="noopener noreferrer" class="sub-item-link">
                   <span class="sub-title">Paisley.org: Over £1M Paid Renfrewshire</span>
-                  <span style="color: var(--emerald); font-weight: 600;">Read &rarr;</span>
+                  <span class="sub-action sub-action-emerald">Read &rarr;</span>
                 </a>
                 <a href="https://www.dailyrecord.co.uk/in-your-area/lanarkshire/lanarkshire-families-struggling-pay-rising-29221522" target="_blank" rel="noopener noreferrer" class="sub-item-link">
                   <span class="sub-title">Daily Record: Lanarkshire Families</span>
-                  <span style="color: var(--emerald); font-weight: 600;">Read &rarr;</span>
+                  <span class="sub-action sub-action-emerald">Read &rarr;</span>
                 </a>
                 <a href="https://www.the-gazette.co.uk/news/23356419.renfrewshire-vital-help-funeral-costs-eases-pain/" target="_blank" rel="noopener noreferrer" class="sub-item-link">
                   <span class="sub-title">Renfrewshire Gazette: Vital Help</span>
-                  <span style="color: var(--emerald); font-weight: 600;">Read &rarr;</span>
+                  <span class="sub-action sub-action-emerald">Read &rarr;</span>
                 </a>
                 <a href="https://www.pressreader.com/uk/airdrie-coatbridge-advertiser/20230301/281762748456835" target="_blank" rel="noopener noreferrer" class="sub-item-link">
                   <span class="sub-title">Airdrie &amp; Coatbridge Advertiser</span>
-                  <span style="color: var(--emerald); font-weight: 600;">Read &rarr;</span>
+                  <span class="sub-action sub-action-emerald">Read &rarr;</span>
                 </a>
               </div>
             </details>
@@ -908,11 +1041,11 @@
 
           <div class="card-footer">
             <span class="meta-pill-text">National Press Strategy</span>
-            <span style="color: var(--emerald); font-size: 0.8rem; font-weight: 700;">32 Regional Releases</span>
+            <span class="footer-stat footer-stat-emerald">32 Regional Releases</span>
           </div>
         </article>
 
-        <!-- 3. Stakeholder Newsletter Redesign (Featured + Newsletters) -->
+        <!-- 4. Stakeholder Newsletter Redesign (Featured + Newsletters) -->
         <article class="card card-item card-featured-emerald type-featured type-newsletters">
           <div>
             <div class="tag-row">
@@ -924,47 +1057,47 @@
             </p>
 
             <div class="meta-box">
-              <div class="meta-item"><strong style="color: var(--emerald);">Role:</strong> <span>Editorial lead, stakeholder coordination, copywriting &amp; Mailchimp</span></div>
+              <div class="meta-item"><strong class="meta-strong-emerald">Role:</strong> <span>Editorial lead, stakeholder coordination, copywriting &amp; Mailchimp</span></div>
             </div>
 
             <!-- Pure CSS Expandable Mailchimp Archive -->
             <details class="custom-accordion">
               <summary>
                 <span>Browse 20 Archive Editions (2022–2024)</span>
-                <svg class="accordion-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                <svg aria-hidden="true" class="accordion-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
               </summary>
               <div class="accordion-body">
-                <a href="http://eepurl.com/iU8kow" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">July 2024 Newsletter</span><span class="sub-meta">31/07/2024</span></a>
-                <a href="http://eepurl.com/iSRsJc" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">June 2024 Newsletter</span><span class="sub-meta">28/06/2024</span></a>
-                <a href="http://eepurl.com/iRtxZU" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">May 2024 Newsletter</span><span class="sub-meta">06/06/2024</span></a>
-                <a href="http://eepurl.com/iO6T72" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">April 2024 Newsletter</span><span class="sub-meta">30/04/2024</span></a>
-                <a href="http://eepurl.com/iMR_AI" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">March 2024 Newsletter</span><span class="sub-meta">27/03/2024</span></a>
-                <a href="http://eepurl.com/iK0quU" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">February 2024 Newsletter</span><span class="sub-meta">28/02/2024</span></a>
-                <a href="http://eepurl.com/iI4OrE" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">January 2024 Newsletter</span><span class="sub-meta">30/01/2024</span></a>
-                <a href="http://eepurl.com/iGaF9g" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">December 2023 Newsletter</span><span class="sub-meta">14/12/2023</span></a>
-                <a href="http://eepurl.com/iEx_D2" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">November 2023 Newsletter</span><span class="sub-meta">22/11/2023</span></a>
-                <a href="http://eepurl.com/iCDPIw" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">October 2023 Newsletter</span><span class="sub-meta">26/10/2023</span></a>
-                <a href="http://eepurl.com/iAMM4E" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">September 2023 Newsletter</span><span class="sub-meta">29/09/2023</span></a>
-                <a href="http://eepurl.com/iyJxdg" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">August 2023 Newsletter</span><span class="sub-meta">30/08/2023</span></a>
-                <a href="http://eepurl.com/iws2Ok" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">July 2023 Newsletter</span><span class="sub-meta">26/07/2023</span></a>
-                <a href="http://eepurl.com/iuxrEo" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">June 2023 Newsletter</span><span class="sub-meta">29/06/2023</span></a>
-                <a href="http://eepurl.com/isp292" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">May 2023 Newsletter</span><span class="sub-meta">31/05/2023</span></a>
-                <a href="http://eepurl.com/ip7YfE" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">April 2023 Newsletter</span><span class="sub-meta">28/04/2023</span></a>
-                <a href="http://eepurl.com/inD0Mc" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">March 2023 Newsletter</span><span class="sub-meta">24/03/2023</span></a>
-                <a href="http://eepurl.com/ilOiss" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">February 2023 Newsletter</span><span class="sub-meta">28/02/2023</span></a>
-                <a href="http://eepurl.com/ijyFUH" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">January 2023 Newsletter</span><span class="sub-meta">30/01/2023</span></a>
-                <a href="http://eepurl.com/igEz91" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">December 2022 Newsletter</span><span class="sub-meta">20/12/2022</span></a>
+                <a href="https://eepurl.com/iU8kow" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">July 2024 Newsletter</span><span class="sub-meta">31/07/2024</span></a>
+                <a href="https://eepurl.com/iSRsJc" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">June 2024 Newsletter</span><span class="sub-meta">28/06/2024</span></a>
+                <a href="https://eepurl.com/iRtxZU" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">May 2024 Newsletter</span><span class="sub-meta">06/06/2024</span></a>
+                <a href="https://eepurl.com/iO6T72" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">April 2024 Newsletter</span><span class="sub-meta">30/04/2024</span></a>
+                <a href="https://eepurl.com/iMR_AI" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">March 2024 Newsletter</span><span class="sub-meta">27/03/2024</span></a>
+                <a href="https://eepurl.com/iK0quU" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">February 2024 Newsletter</span><span class="sub-meta">28/02/2024</span></a>
+                <a href="https://eepurl.com/iI4OrE" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">January 2024 Newsletter</span><span class="sub-meta">30/01/2024</span></a>
+                <a href="https://eepurl.com/iGaF9g" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">December 2023 Newsletter</span><span class="sub-meta">14/12/2023</span></a>
+                <a href="https://eepurl.com/iEx_D2" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">November 2023 Newsletter</span><span class="sub-meta">22/11/2023</span></a>
+                <a href="https://eepurl.com/iCDPIw" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">October 2023 Newsletter</span><span class="sub-meta">26/10/2023</span></a>
+                <a href="https://eepurl.com/iAMM4E" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">September 2023 Newsletter</span><span class="sub-meta">29/09/2023</span></a>
+                <a href="https://eepurl.com/iyJxdg" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">August 2023 Newsletter</span><span class="sub-meta">30/08/2023</span></a>
+                <a href="https://eepurl.com/iws2Ok" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">July 2023 Newsletter</span><span class="sub-meta">26/07/2023</span></a>
+                <a href="https://eepurl.com/iuxrEo" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">June 2023 Newsletter</span><span class="sub-meta">29/06/2023</span></a>
+                <a href="https://eepurl.com/isp292" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">May 2023 Newsletter</span><span class="sub-meta">31/05/2023</span></a>
+                <a href="https://eepurl.com/ip7YfE" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">April 2023 Newsletter</span><span class="sub-meta">28/04/2023</span></a>
+                <a href="https://eepurl.com/inD0Mc" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">March 2023 Newsletter</span><span class="sub-meta">24/03/2023</span></a>
+                <a href="https://eepurl.com/ilOiss" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">February 2023 Newsletter</span><span class="sub-meta">28/02/2023</span></a>
+                <a href="https://eepurl.com/ijyFUH" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">January 2023 Newsletter</span><span class="sub-meta">30/01/2023</span></a>
+                <a href="https://eepurl.com/igEz91" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">December 2022 Newsletter</span><span class="sub-meta">20/12/2022</span></a>
               </div>
             </details>
           </div>
 
           <div class="card-footer">
             <span class="meta-pill-text">Mailchimp Publishing</span>
-            <span style="color: var(--emerald); font-size: 0.8rem; font-weight: 700;">20 Editions</span>
+            <span class="footer-stat footer-stat-emerald">20 Editions</span>
           </div>
         </article>
 
-        <!-- 4. Audit Scotland Corporate Videos (Featured + Video) -->
+        <!-- 5. Audit Scotland Corporate Videos (Featured + Video) -->
         <article class="card card-item card-featured-purple type-featured type-video">
           <div>
             <div class="tag-row">
@@ -976,35 +1109,35 @@
             </p>
 
             <div class="meta-box">
-              <div class="meta-item"><strong style="color: var(--purple);">Role:</strong> <span>Scripting, filming, editing, stakeholder approvals &amp; publication</span></div>
-              <div class="meta-item"><strong style="color: var(--purple);">Tools:</strong> <span>Adobe Premiere Pro, After Effects</span></div>
+              <div class="meta-item"><strong class="meta-strong-purple">Role:</strong> <span>Scripting, filming, editing, stakeholder approvals &amp; publication</span></div>
+              <div class="meta-item"><strong class="meta-strong-purple">Tools:</strong> <span>Adobe Premiere Pro, After Effects</span></div>
             </div>
 
-            <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem;">
+            <div class="sub-links-stack">
               <a href="https://www.youtube.com/watch?v=OFDMasSM9uU" target="_blank" rel="noopener noreferrer" class="sub-item-link">
-                <div>
+                <div class="sub-item-text">
                   <div class="sub-title">Ferguson Marine Shipyard Audit</div>
                   <div class="sub-meta">Port Glasgow Shipyard governance summary</div>
                 </div>
-                <span style="color: var(--purple); font-weight: 700; white-space: nowrap;">▶ Watch</span>
+                <span class="sub-action sub-action-purple">▶ Watch</span>
               </a>
               <a href="https://www.youtube.com/watch?v=MIj_7V-9LOE" target="_blank" rel="noopener noreferrer" class="sub-item-link">
-                <div>
+                <div class="sub-item-text">
                   <div class="sub-title">Audit Scotland Work Outlook 2025</div>
                   <div class="sub-meta">Public sector reporting across transport &amp; NHS</div>
                 </div>
-                <span style="color: var(--purple); font-weight: 700; white-space: nowrap;">▶ Watch</span>
+                <span class="sub-action sub-action-purple">▶ Watch</span>
               </a>
             </div>
           </div>
 
           <div class="card-footer">
             <span class="meta-pill-text">Public Audit Governance</span>
-            <span style="color: var(--purple); font-size: 0.8rem; font-weight: 700;">2 Key Releases</span>
+            <span class="footer-stat footer-stat-purple">2 Key Releases</span>
           </div>
         </article>
 
-        <!-- 5. Accounts Commission Videos (Featured + Video) -->
+        <!-- 6. Accounts Commission Videos (Featured + Video) -->
         <article class="card card-item card-featured-purple type-featured type-video">
           <div>
             <div class="tag-row">
@@ -1016,35 +1149,35 @@
             </p>
 
             <div class="meta-box">
-              <div class="meta-item"><strong style="color: var(--purple);">Tools:</strong> <span>Adobe Creative Suite &amp; Corporate Production</span></div>
+              <div class="meta-item"><strong class="meta-strong-purple">Tools:</strong> <span>Adobe Creative Suite &amp; Corporate Production</span></div>
             </div>
 
             <details class="custom-accordion" open>
               <summary>
                 <span>View Video Series (9 Videos)</span>
-                <svg class="accordion-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                <svg aria-hidden="true" class="accordion-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
               </summary>
               <div class="accordion-body">
-                <a href="https://www.youtube.com/watch?v=Crp00oLZ3EI" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">Spring 2025 Reporting Outlook</span><span style="color: var(--purple); font-weight: 700;">▶ Watch</span></a>
-                <a href="https://www.youtube.com/watch?v=mBxElVrUQsc" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">Workforce Innovation Report</span><span style="color: var(--purple); font-weight: 700;">▶ Watch</span></a>
-                <a href="https://www.youtube.com/watch?v=gmEc3d6Gi_Q" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">Accounts Commission Update: March 2025</span><span style="color: var(--purple); font-weight: 700;">▶ Watch</span></a>
-                <a href="https://www.youtube.com/watch?v=dFk4UFSq4hc" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">Accounts Commission Update: April 2025</span><span style="color: var(--purple); font-weight: 700;">▶ Watch</span></a>
-                <a href="https://www.youtube.com/watch?v=5Pc1Yea5OOI" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">Accounts Commission Update: May 2025</span><span style="color: var(--purple); font-weight: 700;">▶ Watch</span></a>
-                <a href="https://www.youtube.com/watch?v=UwXyo2PGIDI" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">Accounts Commission Update: June 2025</span><span style="color: var(--purple); font-weight: 700;">▶ Watch</span></a>
-                <a href="https://www.youtube.com/watch?v=RN1DBIdenXg" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">Accounts Commission Update: Dec 2024</span><span style="color: var(--purple); font-weight: 700;">▶ Watch</span></a>
-                <a href="https://www.youtube.com/watch?v=BhCHk3fsN_4" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">Accounts Commission Update: Oct 2024</span><span style="color: var(--purple); font-weight: 700;">▶ Watch</span></a>
-                <a href="https://www.youtube.com/watch?v=MpxZL1O2BKM" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">Accounts Commission Update: Sept 2024</span><span style="color: var(--purple); font-weight: 700;">▶ Watch</span></a>
+                <a href="https://www.youtube.com/watch?v=Crp00oLZ3EI" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">Spring 2025 Reporting Outlook</span><span class="sub-action sub-action-purple">▶ Watch</span></a>
+                <a href="https://www.youtube.com/watch?v=mBxElVrUQsc" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">Workforce Innovation Report</span><span class="sub-action sub-action-purple">▶ Watch</span></a>
+                <a href="https://www.youtube.com/watch?v=gmEc3d6Gi_Q" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">Accounts Commission Update: March 2025</span><span class="sub-action sub-action-purple">▶ Watch</span></a>
+                <a href="https://www.youtube.com/watch?v=dFk4UFSq4hc" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">Accounts Commission Update: April 2025</span><span class="sub-action sub-action-purple">▶ Watch</span></a>
+                <a href="https://www.youtube.com/watch?v=5Pc1Yea5OOI" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">Accounts Commission Update: May 2025</span><span class="sub-action sub-action-purple">▶ Watch</span></a>
+                <a href="https://www.youtube.com/watch?v=UwXyo2PGIDI" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">Accounts Commission Update: June 2025</span><span class="sub-action sub-action-purple">▶ Watch</span></a>
+                <a href="https://www.youtube.com/watch?v=RN1DBIdenXg" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">Accounts Commission Update: Dec 2024</span><span class="sub-action sub-action-purple">▶ Watch</span></a>
+                <a href="https://www.youtube.com/watch?v=BhCHk3fsN_4" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">Accounts Commission Update: Oct 2024</span><span class="sub-action sub-action-purple">▶ Watch</span></a>
+                <a href="https://www.youtube.com/watch?v=MpxZL1O2BKM" target="_blank" rel="noopener noreferrer" class="sub-item-link"><span class="sub-title">Accounts Commission Update: Sept 2024</span><span class="sub-action sub-action-purple">▶ Watch</span></a>
               </div>
             </details>
           </div>
 
           <div class="card-footer">
             <span class="meta-pill-text">Local Government Oversight</span>
-            <span style="color: var(--purple); font-size: 0.8rem; font-weight: 700;">9 Corporate Videos</span>
+            <span class="footer-stat footer-stat-purple">9 Corporate Videos</span>
           </div>
         </article>
 
-        <!-- 6. Tales from Lockdown (Featured + InDesign) -->
+        <!-- 7. Tales from Lockdown (Featured + InDesign) -->
         <article class="card card-item card-featured-rose type-featured type-indesign">
           <div>
             <div class="tag-row">
@@ -1077,7 +1210,7 @@
 
           <div class="card-footer">
             <span class="meta-pill-text">InDesign Publishing</span>
-            <span style="color: var(--rose); font-size: 0.8rem; font-weight: 700;">4 Print Issues</span>
+            <span class="footer-stat footer-stat-rose">4 Print Issues</span>
           </div>
         </article>
 
@@ -1310,7 +1443,7 @@
           <div>
             <div class="tag-row"><span class="tag tag-amber">Geopolitics</span></div>
             <h3 class="card-title">Russian Intention in the Black Sea</h3>
-            <p class="card-desc">Strategic policy analysis examining geopolitical posture, regional naval balance and defense strategy across the Black Sea basin.</p>
+            <p class="card-desc">Strategic policy analysis examining geopolitical posture, regional naval balance and defence strategy across the Black Sea basin.</p>
           </div>
           <div class="card-footer">
             <a href="https://jamesjagreer.wordpress.com/2021/07/02/russian-intention-in-the-black-sea/" target="_blank" rel="noopener noreferrer" class="action-link">Read Analysis &rarr;</a>
@@ -1322,7 +1455,7 @@
           <div>
             <div class="tag-row"><span class="tag tag-amber">Energy Policy</span></div>
             <h3 class="card-title">Decentralised Energy &amp; Fuel Poverty</h3>
-            <p class="card-desc">Policy paper analyzing district heating microgrids, community energy independence and municipal fuel poverty alleviation.</p>
+            <p class="card-desc">Policy paper analysing district heating microgrids, community energy independence and municipal fuel poverty alleviation.</p>
           </div>
           <div class="card-footer">
             <a href="https://jamesjagreer.wordpress.com/2021/07/02/569/" target="_blank" rel="noopener noreferrer" class="action-link">Read Policy Paper &rarr;</a>
